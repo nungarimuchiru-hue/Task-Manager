@@ -1,14 +1,22 @@
-# Import functions from task_utils
-from asyncio import tasks
-
-from task_utils import (
-    add_task,
-    mark_task_as_complete,
-    view_pending_tasks,
-    calculate_progress,
-    tasks
-)
-from validation import validate_task_title, validate_due_date
+# Import functions from task_utils with package fallback
+try:
+    from task_manager.task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+        tasks
+    )
+    from task_manager.validation import validate_task_title, validate_due_date
+except ModuleNotFoundError:
+    from task_utils import (
+        add_task,
+        mark_task_as_complete,
+        view_pending_tasks,
+        calculate_progress,
+        tasks
+    )
+    from validation import validate_task_title, validate_due_date
 
 
 def main():

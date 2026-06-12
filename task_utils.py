@@ -1,7 +1,10 @@
 from datetime import datetime
 
-# Import validation functions
-from validation import validate_task_title, validate_due_date
+# Import validation functions with package fallback
+try:
+    from validation import validate_task_title, validate_due_date
+except ModuleNotFoundError:
+    from task_manager.validation import validate_task_title, validate_due_date
 
 # Define tasks list
 tasks = []
@@ -58,6 +61,4 @@ def calculate_progress(tasks=tasks):
 
     completed = len([t for t in tasks if t["completed"]])
     progress = (completed / len(tasks)) * 100
-
-    print(f"Progress: {progress:.2f}%")
     return progress
